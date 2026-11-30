@@ -45,7 +45,7 @@
   /* six spell colours, fully saturated */
   --magenta:#ff2bd6; --cyan:#00e5ff; --lemon:#ffe600; --tang:#ff7a1a; --violet:#8b5cff; --mint:#00f5a0;
   /* product brands keep their own palettes */
-  --klokd-bg:#0d0f0b; --klokd-ink:#eef2e4; --klokd-mute:#8e9682; --klokd-line:#262a20; --klokd:#c8f135;
+  --trenchd-bg:#131315; --trenchd-ink:#f4f4f6; --trenchd-mute:#9c9ca6; --trenchd-line:#2c2c31; --trenchd:#F52798;
  
   --display:"Bungee","Arial Black",Impact,sans-serif;
   --neon:"Bungee Inline","Bungee","Arial Black",sans-serif;
@@ -74,9 +74,9 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1;margin:0;text-
 @keyframes slide{to{transform:translateX(-50%)}}
 @keyframes beat{50%{transform:scale(1.5);opacity:.45}}
 
-.b-klokd{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:700;font-size:.86em;padding:1px 8px 1px 7px;border-radius:4px;vertical-align:.04em;white-space:nowrap}
-.b-klokd{background:var(--klokd-bg);color:var(--klokd-ink);border:1px solid var(--klokd-line)}
-.b-klokd::before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--klokd);box-shadow:0 0 6px var(--klokd)}
+.b-trenchd{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:700;font-size:.86em;padding:1px 8px 1px 7px;border-radius:4px;vertical-align:.04em;white-space:nowrap}
+.b-trenchd{background:var(--trenchd-bg);color:var(--trenchd-ink);border:1px solid var(--trenchd-line)}
+.b-trenchd::before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--trenchd);box-shadow:0 0 6px var(--trenchd)}
 
 #spark{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 .xp{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:4px;background:var(--line);z-index:30}
@@ -278,22 +278,21 @@ section.ep > *{position:relative;z-index:1}
 @keyframes stamp{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-4deg) scale(1.06)}}
 
 /* brand cards */
-.spell.klokd{--deep:var(--klokd-bg);--fg:var(--klokd-ink);--mute:var(--klokd-mute);--line:var(--klokd-line);--night:var(--klokd-bg);--c:var(--klokd)}
-.spell.klokd{border-color:var(--line)}
-.spell.klokd h3{font-family:var(--mono);font-weight:700;letter-spacing:-.02em;font-size:clamp(28px,2.6vw,34px)}
-.spell.klokd h3 i{font-style:normal;color:var(--c)}
+.spell.trenchd{--deep:var(--trenchd-bg);--fg:var(--trenchd-ink);--mute:var(--trenchd-mute);--line:var(--trenchd-line);--night:var(--trenchd-bg);--c:var(--trenchd)}
+.spell.trenchd{border-color:var(--line)}
+.spell.trenchd h3{font-family:var(--mono);font-weight:700;letter-spacing:-.02em;font-size:clamp(28px,2.6vw,34px)}
 .tagline{font-family:var(--mono);font-size:13px;color:var(--c);margin-top:6px;display:block}
-.spell.klokd .rank{background:var(--fg)}
-.k-chart{padding:20px;border-right:2px solid var(--klokd-line);display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0}
-@media (max-width:620px){.k-chart{border-right:0;border-bottom:2px solid var(--klokd-line)}}
-.k-chart .hd{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--klokd-mute);letter-spacing:.08em}
+.spell.trenchd .rank{background:var(--fg)}
+.k-chart{padding:20px;border-right:2px solid var(--trenchd-line);display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0}
+@media (max-width:620px){.k-chart{border-right:0;border-bottom:2px solid var(--trenchd-line)}}
+.k-chart .hd{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--trenchd-mute);letter-spacing:.08em}
 .k-bars{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;align-items:end;height:150px}
-.k-bars i{display:block;background:var(--klokd-line);border-radius:2px 2px 0 0;height:var(--h);transform-origin:bottom;animation:kb 3.2s ease-in-out infinite;animation-delay:calc(var(--d) * 60ms)}
-.k-bars i.pk{background:var(--klokd);box-shadow:0 0 10px color-mix(in srgb,var(--klokd) 50%,transparent)}
+.k-bars i{display:block;background:var(--trenchd-line);border-radius:2px 2px 0 0;height:var(--h);transform-origin:bottom;animation:kb 3.2s ease-in-out infinite;animation-delay:calc(var(--d) * 60ms)}
+.k-bars i.pk{background:var(--trenchd);box-shadow:0 0 10px color-mix(in srgb,var(--trenchd) 50%,transparent)}
 @keyframes kb{0%,100%{transform:scaleY(.82)}50%{transform:none}}
-.k-axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--klokd-mute)}
-.k-peak{font-family:var(--mono);font-size:12px;color:var(--klokd-ink)}
-.k-peak b{color:var(--klokd)}
+.k-axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--trenchd-mute)}
+.k-peak{font-family:var(--mono);font-size:12px;color:var(--trenchd-ink)}
+.k-peak b{color:var(--trenchd)}
 
 /* playground */
 .play{position:relative;border:3px solid var(--fg);box-shadow:10px 10px 0 var(--magenta);background:#05031a;overflow:hidden}
@@ -571,20 +570,20 @@ section.ep > *{position:relative;z-index:1}
           <div class="foot"><span class="mp"><b>Daily</b>running</span><button class="cast" type="button">Cast ▸</button></div>
         </div>
       </article>
-      <article class="pnl spell wide klokd rise" data-el="Time magic · MVP built" data-name="klokd" data-kind="Your day, kloked.">
-        <div class="k-chart" aria-label="Sample chart of tracked hours with late-night peaks highlighted">
+      <article class="pnl spell wide trenchd rise" data-el="Time magic · Private beta" data-name="Trenchd" data-kind="Don&#39;t get rugged by your own day.">
+        <div class="k-chart" aria-label="Sample chart of tracked hours across a day">
           <div class="hd"><span>TODAY · SAMPLE DATA</span><span>24H</span></div>
           <div class="k-bars" id="kbars"></div>
           <div class="k-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-          <div class="k-peak">Peak focus <b>22:00 – 01:00</b></div>
+          <div class="k-peak">Tracked <b>automatically</b></div>
         </div>
         <div class="body">
           <div class="top"><span class="rank">C</span><span class="el">Time magic · Side project</span><span class="sigil"></span></div>
-          <h3>klokd<i>.</i></h3><span class="tagline">Your day, kloked.</span>
-          <code class="incant">time.bind(day).reveal(peakHours)</code>
-          <p>A desktop time tracker with a pattern-analysis layer. It surfaces your peak productivity hours and what you were doing during them.</p>
-          <div class="tags"><span>Electron</span><span>better-sqlite3</span><span>Node</span><a class="gh" href="https://github.com/z3zZ/Klokd" target="_blank" rel="noopener">GitHub ↗</a></div>
-          <div class="foot"><span class="mp"><b>MVP</b>built</span><button class="cast" type="button">Cast ▸</button></div>
+          <h3>Trenchd</h3><span class="tagline">Don't get rugged by your own day.</span>
+          <code class="incant">time.track(day, { auto: true })</code>
+          <p>An automatic time tracker for Windows, with streaks. Local by default, with optional cloud sync later. In private beta, with a free public beta coming.</p>
+          <div class="tags"><span>Electron</span><span>better-sqlite3</span><span>Node</span><a class="gh" href="https://www.trenchd.dev" target="_blank" rel="noopener">trenchd.dev ↗</a></div>
+          <div class="foot"><span class="mp"><b>Private</b>beta</span><button class="cast" type="button">Cast ▸</button></div>
         </div>
       </article>
       <article class="pnl spell rise" style="--c:var(--mint)" data-el="Recall · In development" data-name="rewnd" data-kind="Local timelapses">
@@ -749,7 +748,7 @@ section.ep > *{position:relative;z-index:1}
         <span class="label">Season goal</span>
         <h3>Grow fast, ship real change</h3>
         <p>Progress quickly at Thirtyone:eight while making changes that matter, at a scale where one developer's input still counts.</p>
-        <p>Study in the evenings and keep building on the side, with <span class="b-klokd">klokd</span> next in line.</p>
+        <p>Study in the evenings and keep building on the side, with <span class="b-trenchd">Trenchd</span> next in line.</p>
       </div>
     </div>
     <div class="dmg">
@@ -811,7 +810,7 @@ if(!reduce){let r=0,i=roles[0].length,del=true;
 }
 
 if(matchMedia('(hover: none)').matches){const h=document.getElementById('hinttxt');if(h)h.textContent='Tap the sky to launch a firework'}
-/* klokd bars */
+/* trenchd bars */
 const kh=[30,18,10,6,4,4,6,10,22,38,46,52,40,44,50,48,42,38,46,58,70,86,96,80];
 document.getElementById('kbars').innerHTML=kh.map((h,i)=>`<i class="${(i>=22||i===0)?'pk':''}" style="--h:${h}%;--d:${i}"></i>`).join('');
 
@@ -1093,7 +1092,7 @@ document.querySelectorAll('.cast').forEach(b=>b.addEventListener('click',()=>{
   const card=b.closest('.spell'),cs=getComputedStyle(card),c=cs.getPropertyValue('--c').trim();
   ann.textContent='Cast '+card.dataset.name;const r=card.getBoundingClientRect();spawn(r.left+r.width/2,r.top+r.height/2,60,9,c);
   if(reduce)return;
-  fx.style.setProperty('--c',c);const brand=card.classList.contains('klokd');
+  fx.style.setProperty('--c',c);const brand=card.classList.contains('trenchd');
   ['--night','--fg','--mute'].forEach(v=>fx.style.setProperty(v,brand?cs.getPropertyValue(v).trim():''));
   document.getElementById('fxEl').textContent=card.dataset.el;document.getElementById('fxName').textContent=card.dataset.name;document.getElementById('fxKind').textContent=card.dataset.kind;
   fx.hidden=false;fx.classList.remove('go');void fx.offsetWidth;fx.classList.add('go');
