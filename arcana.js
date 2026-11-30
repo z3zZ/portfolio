@@ -9,7 +9,7 @@ A.mulberry=function(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a
 A.esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
 A.rmq=window.matchMedia('(prefers-reduced-motion: reduce)');
 
-A.ORDER=['ticketscope','orgchecker','ja','forge','agents','klokd','rewnd','transcriber','primelevels','neuronav','cognisign','stellareye','stopwatch','inkd'];
+A.ORDER=['ticketscope','orgchecker','ja','forge','agents','trenchd','rewnd','transcriber','primelevels','neuronav','cognisign','stellareye','stopwatch','inkd'];
 A.P={
  transcriber:{name:'Video Transcriber',el:'#1f8fd6',soft:'rgba(31,143,214,.12)',viz:'transcript',school:'Inscription',type:'Tool · Independent',
   fx:'Turns recordings into searchable, timestamped text without them ever leaving the machine.',stat:'Fully local',
@@ -73,14 +73,14 @@ A.P={
   part:'It began in February 2026 as an intruder-detection app with a defence angle. As I kept building, the question changed from identifying people to helping them. v1 is a ground-up rebuild: tilt- and distance-invariant hand features, a k-nearest-neighbour model that rejects anything it isn’t sure of rather than guessing, and a hold-to-fire stabiliser so it never speaks by accident.',
   stack:'Python · MediaPipe · OpenCV · NumPy',status:'v1.1 released, open source',
   links:[['GitHub','https://github.com/z3zZ/CogniSign'],['Where it started','https://github.com/z3zZ/Intruder-Detection-app']]},
- klokd:{name:'klokd',el:'#c8f135',soft:'rgba(200,241,53,.16)',viz:'clock',dk:1,school:'Chronomancy',type:'Desktop app · Independent',
-  fx:'Your day, kloked. Tracks where your time goes and keeps it on your machine.',stat:'MVP built',
-  incant:'klokd.track(today, { local: true })',
-  context:'Independent product · MVP built',lede:'Your day, kloked.',
-  stats:['Privacy-first','Local data','Pattern insights'],
-  what:'A privacy-first desktop time tracker. Data stays local, and a pattern layer surfaces insights such as your peak productive hours and what you were doing during them.',
-  part:'Product design and engineering. The MVP is built and it keeps evolving.',stack:'Electron · Node · better-sqlite3',status:'MVP built',
-  links:[['GitHub','https://github.com/z3zZ/Klokd']]},
+ trenchd:{name:'Trenchd',el:'#F52798',soft:'rgba(245,39,152,.16)',viz:'clock',dk:1,school:'Chronomancy',type:'Desktop app · Independent',
+  fx:'Don’t get rugged by your own day. Tracks your time on Windows automatically, and keeps it on your machine by default.',stat:'Private beta',
+  incant:'trenchd.track(today, { local: true })',
+  context:'Independent product · Private beta',lede:'Don’t get rugged by your own day.',
+  stats:['Automatic tracking','Local by default','Streaks'],
+  what:'An automatic time tracker for Windows, with streaks. It is local by default, with optional cloud sync later.',
+  part:'Product design and engineering. It’s in private beta, with a free public beta coming.',stack:'Electron · Node · better-sqlite3',status:'Private beta',
+  links:[['Website','https://www.trenchd.dev']]},
  forge:{name:'Roblox Forge',el:'#c9921a',soft:'rgba(201,146,26,.14)',viz:'agents',school:'Summoning',type:'Agentic pipeline · Independent',
   fx:'A self-improving game studio of agents: it researches, builds, and learns from every verdict I give it.',stat:'Running · self-improving',
   incant:'forge.learn(verdict).build(next)',
@@ -148,7 +148,7 @@ A.VIZ={
  clock:function(){var s='<svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="140" fill="none" stroke="var(--viz-b)" stroke-opacity=".12" stroke-width="18"/>';
   for(var i=0;i<24;i++){var a=i/24*Math.PI*2-Math.PI/2,r0=i%6?166:160;s+='<line x1="'+(200+Math.cos(a)*r0).toFixed(1)+'" y1="'+(200+Math.sin(a)*r0).toFixed(1)+'" x2="'+(200+Math.cos(a)*172).toFixed(1)+'" y2="'+(200+Math.sin(a)*172).toFixed(1)+'" stroke="var(--viz-b)" stroke-opacity=".4"/>';}
   [[8.6,10.4,1],[10.8,12.3,.75],[13.3,15.9,1],[16.2,17.4,.55],[19.6,20.8,.35]].forEach(function(b){var a0=b[0]/24*Math.PI*2-Math.PI/2,a1=b[1]/24*Math.PI*2-Math.PI/2;s+='<path d="'+arcPath(200,200,140,a0,a1)+'" fill="none" stroke="var(--viz-a)" stroke-opacity="'+b[2]+'" stroke-width="18"/>';});
-  return s+'<text x="200" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" fill="var(--viz-a)">kloked.</text></svg>';},
+  return s+'<text x="200" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" fill="var(--viz-a)">trenchd</text></svg>';},
  wave:function(){var r=M(5),s='<svg viewBox="0 0 400 400">';for(var i=0;i<24;i++){var x=46+i*8.4,env=Math.sin(i/23*Math.PI),h=(10+r()*60)*env+4;s+='<rect x="'+x.toFixed(1)+'" y="'+(200-h).toFixed(1)+'" width="4" height="'+(h*2).toFixed(1)+'" rx="2" fill="var(--viz-a)" fill-opacity="'+(.25+i/23*.6).toFixed(2)+'"/>';}
   return s+'<path d="M262 202 L294 236 L356 160" fill="none" stroke="var(--viz-a)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';},
  mono:function(){return'<svg viewBox="0 0 400 400"><rect x="96" y="96" width="208" height="208" fill="none" stroke="var(--viz-a)" stroke-width="2"/><text x="200" y="236" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="104" fill="var(--viz-b)" letter-spacing="4">JA</text><line x1="136" y1="262" x2="264" y2="262" stroke="var(--viz-a)" stroke-width="2"/></svg>';},

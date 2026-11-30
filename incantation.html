@@ -108,6 +108,7 @@ form.cast{width:min(620px,100%);display:flex;flex-direction:column;gap:8px;z-ind
 .out li.ok{color:var(--mint)}
 .out li.err{color:var(--pink)}
 .out code{background:var(--rule);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.out b.t-trenchd{color:#D6197F!important}:root[data-mode="nox"] .out b.t-trenchd{color:#F52798!important}
 .quick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;list-style:none;padding:0}
 .quick button{font-family:var(--f-mono);font-size:12px;color:var(--ink);background:rgba(255,255,255,.55);border:1px solid var(--rule);border-radius:99px;padding:6px 12px;cursor:pointer}
 :root[data-mode="nox"] .quick button{background:rgba(255,255,255,.05)}
@@ -278,7 +279,7 @@ a.c-v:hover{border-bottom-color:var(--violet)}
       </div>
       <ul class="quick" aria-label="Quick spells">
         <li><button type="button" data-say="cast ticketscope">cast ticketscope</button></li>
-        <li><button type="button" data-say="summon klokd">summon klokd</button></li>
+        <li><button type="button" data-say="summon trenchd">summon trenchd</button></li>
         <li><button type="button" data-say="whoami">whoami</button></li>
         <li><button type="button" data-say="nox">nox</button></li>
         <li><button type="button" data-say="help">help</button></li>
@@ -398,7 +399,7 @@ IDS.forEach(function(id){var p=A.P[id];var li=document.createElement('li');
 /* ---------- console ---------- */
 var form=$('cast'),input=$('spell'),out=$('out'),found=new Set(),mana=100;
 var ALIAS={ticketscope:['ticketscope','ticket','ts'],primelevels:['primelevels','prime','tlevels','tlevel'],neuronav:['neuronav','neuro'],orgchecker:['orgchecker','org','checker'],
-  cognisign:['cognisign','cogni','gesture'],klokd:['klokd','kloked','clock'],ja:['ja','jastudios','studio','studios'],forge:['forge','robloxforge','roblox','crew'],transcriber:['transcriber','transcribe','transcript','whisper','video'],stellareye:['stellareye','stellar','sky','nasa','stars'],inkd:['inkd','ink','pen','maths','math'],rewnd:['rewnd','rewind','timelapse'],stopwatch:['stopwatch','timer','stop'],agents:['agents','agent','private','confidential','classified','secret']};
+  cognisign:['cognisign','cogni','gesture'],trenchd:['trenchd','trench','clock'],ja:['ja','jastudios','studio','studios'],forge:['forge','robloxforge','roblox','crew'],transcriber:['transcriber','transcribe','transcript','whisper','video'],stellareye:['stellareye','stellar','sky','nasa','stars'],inkd:['inkd','ink','pen','maths','math'],rewnd:['rewnd','rewind','timelapse'],stopwatch:['stopwatch','timer','stop'],agents:['agents','agent','private','confidential','classified','secret']};
 var VOCAB=['help','cast','summon','list','spells','seals','achievements','whoami','about','contact','lux','nox','clear','motto','sudo','hello'].concat(IDS);
 function resolve(text){var flat=text.replace(/[^a-z0-9]/g,'');var toks=text.split(/[^a-z0-9]+/).filter(Boolean);
   for(var id in ALIAS){var al=ALIAS[id];for(var i=0;i<al.length;i++){if(toks.indexOf(al[i])>=0)return id;if(al[i].length>4&&flat.indexOf(al[i])>=0)return id;}}return null;}
@@ -411,7 +412,7 @@ function setMode(m){document.documentElement.setAttribute('data-mode',m);try{loc
 try{if(localStorage.getItem('arc-mode')==='nox')document.documentElement.setAttribute('data-mode','nox');}catch(e){}
 function castProject(id,opener){var p=A.P[id];
   found.add(id);$('found').textContent=found.size+' / '+IDS.length;mana=Math.max(8,mana-18);
-  flare(p.el);say('Summoned <b style="color:'+p.el+'">'+A.esc(p.name)+'</b>. '+A.esc(p.school)+'.','ok');
+  flare(p.el);say('Summoned <b'+(id==='trenchd'?' class="t-trenchd"':'')+' style="color:'+p.el+'">'+A.esc(p.name)+'</b>. '+A.esc(p.school)+'.','ok');
   if(found.size===IDS.length&&!toasted){toasted=true;toast('Archmage unlocked. You found every spell.');}
   setTimeout(function(){openSheet(id,opener||input);},reduced?0:420);}
 var toasted=false;
@@ -419,7 +420,7 @@ function run(raw,opener){var s=raw.trim();if(!s)return;var low=s.toLowerCase();
   say('<span>&gt; '+A.esc(s)+'</span>','in');
   var toks=low.replace(/[()"'`;,{}:.]/g,' ').split(/\s+/).filter(Boolean),verb=toks[0],arg=toks.slice(1).join(' ');
   var id=resolve(low);
-  if(verb==='help'||verb==='?'){say('Try <code>cast neuronav</code> <code>summon klokd</code> <code>list</code> <code>whoami</code> <code>contact</code> <code>lux</code> <code>nox</code> <code>clear</code>');flare('#6b3cff',.4);return;}
+  if(verb==='help'||verb==='?'){say('Try <code>cast neuronav</code> <code>summon trenchd</code> <code>list</code> <code>whoami</code> <code>contact</code> <code>lux</code> <code>nox</code> <code>clear</code>');flare('#6b3cff',.4);return;}
   if(verb==='clear'){out.innerHTML='';return;}
   if(verb==='lux'){setMode('lux');say('Lights on.','ok');flare('#ffb020',.6);return;}
   if(verb==='nox'){setMode('nox');say('Lights out. Type <code>lux</code> to bring them back.','ok');flare('#6b3cff',.6);return;}

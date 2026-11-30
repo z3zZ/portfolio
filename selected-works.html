@@ -42,7 +42,7 @@
   --grey:#6d6d6d;    /* label text */
   --rule:#e4e4e4;    /* hairlines */
   --frame:#f4f4f4;   /* passe-partout */
-  --klokd-bg:#0d0f0b; --klokd-ink:#eef2e4; --klokd-mute:#8e9682; --klokd-line:#262a20; --klokd:#c8f135;
+  --trenchd-bg:#131315; --trenchd-ink:#f4f4f6; --trenchd-mute:#9c9ca6; --trenchd-line:#2c2c31; --trenchd:#F52798;
  
   --sans:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
   --serif:"Instrument Serif","Times New Roman",Georgia,serif;
@@ -192,16 +192,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .label .meta b{color:var(--ink);font-weight:700}
 
 /* brand works keep their own colours */
-.piece.klokd{background:var(--klokd-bg);display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:clamp(20px,6%,48px)}
-.k-hd{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--klokd-mute);letter-spacing:.08em}
-.k-word{font-family:var(--mono);font-weight:700;font-size:clamp(28px,3.4vw,44px);color:var(--klokd-ink);letter-spacing:-.03em;line-height:1}
-.k-word i{font-style:normal;color:var(--klokd)}
-.k-word small{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:var(--klokd);margin-top:6px}
+.piece.trenchd{background:var(--trenchd-bg);display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:clamp(20px,6%,48px)}
+.k-hd{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--trenchd-mute);letter-spacing:.08em}
+.k-word{font-family:var(--mono);font-weight:700;font-size:clamp(28px,3.4vw,44px);color:var(--trenchd-ink);letter-spacing:-.03em;line-height:1}
+.k-word small{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:var(--trenchd);margin-top:6px}
 .k-bars{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;align-items:end;flex:1;min-height:80px}
-.k-bars i{display:block;background:var(--klokd-line);border-radius:2px 2px 0 0;height:var(--h);transform-origin:bottom;animation:kb 3.2s ease-in-out infinite;animation-delay:calc(var(--d) * 60ms)}
-.k-bars i.pk{background:var(--klokd)}
+.k-bars i{display:block;background:var(--trenchd-line);border-radius:2px 2px 0 0;height:var(--h);transform-origin:bottom;animation:kb 3.2s ease-in-out infinite;animation-delay:calc(var(--d) * 60ms)}
+.k-bars i.pk{background:var(--trenchd)}
 @keyframes kb{0%,100%{transform:scaleY(.85)}50%{transform:none}}
-.k-axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--klokd-mute)}
+.k-axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--trenchd-mute)}
 .note{font-family:var(--serif);font-style:italic;color:var(--grey);font-size:16px;margin-top:6px}
 
 /* ---------- chronology (inverted room) ---------- */
@@ -230,8 +229,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wip .st{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .wip .st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s var(--ease) infinite}
 @keyframes pulse{50%{opacity:.25}}
-.b-klokd{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:700;font-size:.82em;padding:1px 8px 1px 7px;border-radius:4px;vertical-align:.06em;white-space:nowrap}
-.b-klokd{background:var(--klokd-bg);color:var(--klokd-ink)}.b-klokd::before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--klokd)}
+.b-trenchd{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:700;font-size:.82em;padding:1px 8px 1px 7px;border-radius:4px;vertical-align:.06em;white-space:nowrap}
+.b-trenchd{background:var(--trenchd-bg);color:var(--trenchd-ink)}.b-trenchd::before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--trenchd)}
 .figs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
 .figs div{padding:22px 0;border-bottom:1px solid var(--rule)}
 .figs div:nth-child(odd){padding-right:18px;border-right:1px solid var(--rule)}
@@ -355,15 +354,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <div class="meta"><span>Private collection</span><span>Running daily</span></div></div>
       </article>
       <article class="work w7 rv">
-        <div class="piece klokd" aria-label="klokd: a chart of tracked hours with late-night peaks highlighted in lime">
+        <div class="piece trenchd" aria-label="Trenchd: a sample chart of tracked hours across a day, highlighted in pink">
           <div class="k-hd"><span>TODAY · SAMPLE DATA</span><span>24H</span></div>
-          <div class="k-word">klokd<i>.</i><small>Your day, kloked.</small></div>
+          <div class="k-word">trenchd<small>Don't get rugged by your own day.</small></div>
           <div class="k-bars" id="kbars"></div>
           <div class="k-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
         </div>
-        <div class="label"><span class="n">06</span><h3><span class="b-klokd">klokd</span></h3><span class="med">Electron, better-sqlite3, Node</span>
-          <p>A desktop time tracker with a pattern-analysis layer that surfaces your peak productivity hours and what you were doing during them.</p>
-          <div class="meta"><span>Personal collection · <a href="https://github.com/z3zZ/Klokd" target="_blank" rel="noopener">GitHub ↗</a></span><span>MVP built</span></div>
+        <div class="label"><span class="n">06</span><h3><span class="b-trenchd">Trenchd</span></h3><span class="med">Electron, better-sqlite3, Node</span>
+          <p>An automatic time tracker for Windows, with streaks. It is local by default, with optional cloud sync later. In private beta, with a free public beta coming.</p>
+          <div class="meta"><span>Personal collection · <a href="https://www.trenchd.dev" target="_blank" rel="noopener">trenchd.dev ↗</a></span><span>Private beta</span></div>
           <span class="note">Shown in the product's own colours.</span></div>
       </article>
       <article class="work w5 drop rv">
@@ -444,7 +443,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <li><div><b>CogniSign</b><small>v1.1 released, open source</small></div><span class="st">Shipped</span></li>
         <li><div><b>Roblox Forge</b><small>Self-improving agent pipeline</small></div><span class="st">Running</span></li>
         <li><div><b>Open University</b><small>TM110, TM129, MST124</small></div><span class="st">In progress</span></li>
-        <li><div><b><span class="b-klokd">klokd</span> after the MVP</b><small>Side project</small></div><span class="st">Ongoing</span></li>
+        <li><div><b><span class="b-trenchd">Trenchd</span> towards public beta</b><small>Side project</small></div><span class="st">Private beta</span></li>
         <li><div><b>Mandarin</b><small>Self-study</small></div><span class="st">Daily</span></li>
       </ul>
       <div class="figs rv">
@@ -538,7 +537,7 @@ if(matchMedia('(hover: hover) and (pointer: fine)').matches&&!reduce){let x=-100
   document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-cursor]'),l=e.target.closest('a,button');cur.classList.toggle('big',!!t);cur.classList.toggle('link',!t&&!!l);if(t)cl.textContent=t.dataset.cursor});
 } else cur.remove();
 
-/* ---------- klokd bars ---------- */
+/* ---------- trenchd bars ---------- */
 const kh=[30,18,10,6,4,4,6,10,22,38,46,52,40,44,50,48,42,38,46,58,70,86,96,80];
 document.getElementById('kbars').innerHTML=kh.map((h,i)=>`<i class="${(i>=22||i===0)?'pk':''}" style="--h:${h}%;--d:${i}"></i>`).join('');
 
