@@ -78,7 +78,7 @@ A.P={
   incant:'trenchd.track(today, { local: true })',
   context:'Independent product · Private beta',lede:'Don’t get rugged by your own day.',
   stats:['Automatic tracking','Local by default','Windows'],
-  what:'An automatic time tracker for Windows. Your data stays on your machine by default. Optional sync is an idea for later, as part of a paid plan.',
+  what:'An automatic time tracker for Windows. Your data stays on your machine by default. Optional sync is planned for a later paid plan.',
   part:'Product design and engineering. It’s in private beta, and the beta list is open.',stack:'Electron · Node · better-sqlite3',status:'Private beta',
   links:[['Join the beta list','https://www.trenchd.dev/#beta']]},
  forge:{name:'Roblox Forge',el:'#c9921a',soft:'rgba(201,146,26,.14)',viz:'agents',school:'Summoning',type:'Agentic pipeline · Independent',
