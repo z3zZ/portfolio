@@ -40,7 +40,7 @@
   --panel:rgba(9,12,17,.74);
   --fg:#e8ecf1;
   --fg-dim:rgba(232,236,241,.72);
-  --fg-faint:rgba(232,236,241,.46);
+  --fg-faint:rgba(232,236,241,.68);
   --rule:rgba(232,236,241,.14);
   --sodium:#f2a541;
   --signal:#ff4a3d;
@@ -109,7 +109,8 @@ h2.sec{font-family:var(--f-display);font-weight:800;font-size:clamp(42px,6vw,88p
 .board .fl{font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--sodium);letter-spacing:.04em;font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(242,165,65,.45)}
 .board .bn{color:var(--fg)}
 .board .bd{color:var(--fg-faint);font-size:11.5px;text-align:right}
-@media (max-width:900px){.lobby{grid-template-columns:minmax(0,1fr)}.board .bd{display:none}.board a{grid-template-columns:44px 1fr}}
+@media (max-width:900px){.lobby{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.board .bd{display:none}.board a{grid-template-columns:44px 1fr}}
 
 /* foundations */
 #foundations{min-height:110vh;display:flex;align-items:center;padding-block:18vh}
@@ -175,6 +176,8 @@ h2.sec{font-family:var(--f-display);font-weight:800;font-size:clamp(42px,6vw,88p
 /* rooftop */
 #rooftop{min-height:120vh;display:flex;align-items:center;padding-block:22vh 14vh;text-align:center}
 #rooftop .floor{justify-content:center}
+#rooftop .creed,#rooftop .c-l{color:rgba(232,236,241,.92)}
+@media (max-width:700px){#rooftop .shade::before{inset:-6% calc(-1 * var(--gutter-r)) -6% calc(-1 * var(--gutter));background:linear-gradient(rgba(4,6,9,0),rgba(4,6,9,.64) 22%,rgba(4,6,9,.64) 82%,rgba(4,6,9,0))}}
 .final{font-family:var(--f-display);font-weight:800;font-size:clamp(52px,9vw,140px);line-height:.86;text-transform:uppercase;margin:0 auto;max-width:11ch;text-wrap:balance}
 .final-sub{font-size:clamp(18px,1.8vw,22px);color:var(--fg-dim);margin:22px 0 0}
 .creed{margin:44px auto 0;max-width:46ch;font-size:16px;color:var(--fg-dim)}
@@ -193,7 +196,7 @@ a.c-v:hover{border-bottom-color:var(--sodium)}
 .lift .gauge i{position:absolute;left:-4px;width:10px;height:2px;background:var(--sodium);box-shadow:0 0 10px var(--sodium);bottom:0}
 .lift .read{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-faint);writing-mode:vertical-rl;transform:rotate(180deg)}
 .lift .read b{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:.04em;color:var(--sodium);font-variant-numeric:tabular-nums}
-@media (max-width:760px){.lift{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:none}.lift .gauge{display:none}.lift .read{writing-mode:horizontal-tb;transform:none}}
+@media (max-width:1100px){.lift{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:none}.lift .gauge{display:none}.lift .read{writing-mode:horizontal-tb;transform:none}}
 
 /* case file sheet */
 .sheet{--el:var(--sodium);--sh-bg:#0b0e13;--sh-fg:var(--fg);--sh-dim:rgba(232,236,241,.6);--sh-rule:rgba(232,236,241,.13);--sh-title:var(--f-display);--viz-bg:#06080b;--viz-a:var(--el);--viz-b:#e8ecf1;
@@ -208,6 +211,7 @@ a.c-v:hover{border-bottom-color:var(--sodium)}
 .sheet-viz svg{width:100%;max-width:400px;height:auto;display:block}
 .sheet-body{padding:clamp(28px,4.5vw,56px);display:flex;flex-direction:column;min-width:0}
 .sh-eyebrow{margin:0;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sh-dim);display:flex;align-items:center;gap:10px}
+@media (min-width:761px){.sh-eyebrow{padding-right:72px}}
 .sh-eyebrow::before{content:"";width:9px;height:9px;background:var(--el);box-shadow:0 0 10px var(--el)}
 .sheet h2{font-family:var(--sh-title);font-weight:800;font-size:clamp(40px,5vw,64px);line-height:.9;text-transform:uppercase;margin:14px 0 0}
 .sheet.dk h2{font-weight:500;text-transform:none;font-size:clamp(34px,4vw,50px);letter-spacing:-.02em}
@@ -267,7 +271,7 @@ a.c-v:hover{border-bottom-color:var(--sodium)}
         <h2><span>Directory</span><span>Floors</span></h2>
         <ol>
           <li><a href="#rooftop"><span class="fl">50</span><span class="bn">Rooftop</span><span class="bd">Contact</span></a></li>
-          <li><a href="#independent"><span class="fl">40</span><span class="bn">Independent</span><span class="bd">NeuroNav, Trenchd</span></a></li>
+          <li><a href="#independent"><span class="fl">40</span><span class="bn">Independent</span><span class="bd">rewnd, Trenchd</span></a></li>
           <li><a href="#now"><span class="fl">30</span><span class="bn">Now</span><span class="bd">Thirtyone:eight, OU</span></a></li>
           <li><a href="#amazon"><span class="fl">20</span><span class="bn">Amazon</span><span class="bd">TicketScope, Prime Levels</span></a></li>
           <li><a href="#foundations"><span class="fl">10</span><span class="bn">Foundations</span><span class="bd">Where it started</span></a></li>
@@ -307,7 +311,7 @@ a.c-v:hover{border-bottom-color:var(--sodium)}
           <span class="tag">Case file · Internal tool</span>
           <h3>TicketScope</h3>
           <p>An operational intelligence tool for on-call engineers. I learned React and TypeScript from scratch to build it, with a TypeScript MCP server behind the interface.</p>
-          <ul class="strip"><li><b>Company-wide</b>Adoption confirmed</li><li><b>MCP</b>Server in TypeScript</li><li><b>9 wks</b>Placement</li></ul>
+          <ul class="strip"><li><b>Adopted</b>Company-wide</li><li><b>MCP</b>Server in TypeScript</li><li><b>9 wks</b>Placement</li></ul>
           <button class="open" type="button" data-p="ticketscope" aria-haspopup="dialog">Open case file</button>
         </article>
         <article class="case panel">
@@ -649,18 +653,18 @@ setStill(still);
 /* ---------- case files ---------- */
 var SKYC={agents:'#ff7a1a',stopwatch:'#f2c94c',ticketscope:'#f2a541',primelevels:'#f2a541',orgchecker:'#f2a541',transcriber:'#5fd1c4',neuronav:'#5fd1c4',stellareye:'#9aa8ff',cognisign:'#9aa8ff',forge:'#f2a541'};
 var FILES={};Object.keys(window.ARC.P).forEach(function(id){var p=window.ARC.P[id],o={};for(var k in p)o[k]=p[k];if(SKYC[id])o.el=SKYC[id];FILES[id]=o;});
-var TENANTS=[['ja','JA Studios','A small web studio, co-founded with a friend.','Revamp','#b5532f','serif'],
+var TENANTS=[['rewnd','rewnd','Record hours of work, get back a finished video you can post.','On the App Store','#F52798','mono'],
+ ['trenchd','Trenchd','Automatic time tracking for Windows. Don&rsquo;t get rugged by your own day.','Private beta','#F52798','mono'],
+ ['ja','JA Studios','A small web studio, co-founded with a friend.','Revamp','#b5532f','serif'],
  ['forge','Roblox Forge','A self-improving agent studio: researches, builds, learns from every verdict.','Running','#f2a541',''],
  ['agents','Private agent workflows','AI agents that research on a schedule and report back. What they find stays sealed.','Confidential','#ff7a1a','mono'],
- ['trenchd','Trenchd','Automatic time tracking for Windows. Don&rsquo;t get rugged by your own day.','Private beta','#F52798','mono'],
  ['transcriber','Video Transcriber','Private, local transcription with Whisper. Recordings never leave the machine.','Open source','#5fd1c4',''],
  ['neuronav','NeuroNav','Revision platform for neurodivergent learners. 30+ users.','Live','#5fd1c4',''],
  ['cognisign','CogniSign','Gestures into speech and actions, for people who can&rsquo;t use their voice.','v1.1','#9aa8ff',''],
  ['stellareye','StellarEye','A live 3D Earth showing tonight&rsquo;s sky events.','Live','#9aa8ff',''],
  ['stopwatch','Stopwatch','A custom stopwatch, built because every timer looked bad on my timelapses.','In use','#f2c94c',''],
- ['inkd','inkd','Handwritten maths for pen tablets.','In development','#e86fa1',''],
- ['rewnd','rewnd','Local webcam timelapses on Linux.','In development','#8fa3b8','']];
-var ORDER=['ticketscope','orgchecker','ja','forge','agents','trenchd','rewnd','transcriber','primelevels','neuronav','cognisign','stellareye','stopwatch','inkd'];
+ ['inkd','inkd','Handwritten maths for pen tablets.','In development','#e86fa1','']];
+var ORDER=['rewnd','trenchd','ticketscope','orgchecker','ja','forge','agents','transcriber','primelevels','neuronav','cognisign','stellareye','stopwatch','inkd'];
 
 function arcPath(cx,cy,r,a0,a1){var x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);return'M'+x0.toFixed(1)+' '+y0.toFixed(1)+' A'+r+' '+r+' 0 '+((a1-a0)>Math.PI?1:0)+' 1 '+x1.toFixed(1)+' '+y1.toFixed(1);}
 var VIZ=window.ARC.VIZ;
