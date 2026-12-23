@@ -3,7 +3,7 @@
 'use strict';
 var WORLDS=['arcanum','grimoire','orrery','incantation','academy','between','skyline','selected-works','neon-aurora'];
 var NAMES={arcanum:'Arcanum',grimoire:'Grimoire',orrery:'Orrery',incantation:'Incantation',academy:'Academy',between:'The World Between Worlds',skyline:'Skyline','selected-works':'Selected Works','neon-aurora':'Neon Aurora'};
-var HOW={arcanum:'Scroll down to travel through it.',grimoire:'Scroll to turn the pages. On a phone, swipe them sideways.',orrery:'Scroll to set the planets moving.',incantation:'Type a spell into the console, like cast neuronav, or type help.',academy:'Scroll to unlock the skill tree.',between:'Scroll to walk through the gate.',skyline:'Scroll to ride the lift up the tower.','selected-works':'Scroll through the gallery. On a phone, swipe sideways through the projects.','neon-aurora':'Scroll through the city and swipe through the projects. Tap the sky for fireworks.'};
+var HOW={arcanum:'Scroll to travel.',grimoire:matchMedia('(max-width:820px),(max-height:520px)').matches?'Swipe to turn pages.':'Scroll to turn pages.',orrery:'Scroll to orbit.',incantation:'Type a spell, or help.',academy:'Scroll to level up.',between:'Scroll to walk in.',skyline:'Scroll to ride the lift.','selected-works':'Scroll the gallery.','neon-aurora':'Scroll the city.'};
 
 
 var file=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
@@ -16,26 +16,29 @@ function set(k){try{sessionStorage.setItem(k,'1');}catch(e){}}
 var hub=document.querySelector('.jr-hub');
 if(hub)hub.setAttribute('title','Back to the home page and all nine worlds');
 
-/* First world this session gets the full explainer; later worlds just get a small "you are here" chip. */
+/* A strip beside the Home button, in the same row, so it never covers a world's title or start button.
+   First world this session: how to move through it, a CV link and a close button. Later worlds: just the name, briefly. */
 var first=!get('jr-seen');
 var note=document.createElement('div');
-note.className='jr-note'+(first?'':' mini');
-note.setAttribute('role','status');
-note.innerHTML=first
-  ?'<span class="jr-k">World '+num+' of 09 · '+name+'</span>'+
-   '<p>This is <b>Joshan Randhawa&rsquo;s portfolio</b>, told as a world from his imagination. The real projects, experience and contact details are all in here.</p>'+
-   '<ul><li>'+HOW[file]+'</li><li>Tap <b>Home</b> (bottom left) to see all nine worlds.</li></ul>'+
-   '<div class="jr-row"><a href="index.html#plain">Prefer a plain CV page?</a><button type="button">Got it</button></div>'
-  :'<span class="jr-k">World '+num+' of 09 · '+name+'</span>';
-document.body.appendChild(note);
+note.className='jr-note';
+note.innerHTML='<span class="jr-x" role="status"><small>'+(first?'<i>Portfolio · </i>':'')+'World '+num+' of 09</small><strong>'+(first?HOW[file]:name)+'</strong></span>'+
+  (first?'<a href="index.html#plain">Plain CV</a><button type="button" aria-label="Close this note"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>':'');
+(hub?hub.parentNode:document.body).insertBefore(note,hub?hub.nextSibling:null);
 set('jr-seen');
 
 var t;
-function hide(){note.classList.remove('on');clearTimeout(t);}
-setTimeout(function(){
-  note.classList.add('on');
-  t=setTimeout(hide,first?14000:3200);
-},first?900:500);
+function hide(){
+  clearTimeout(t);
+  if(note.contains(document.activeElement)&&hub)hub.focus({preventScroll:true});
+  note.classList.remove('on');
+}
+function later(ms){clearTimeout(t);t=setTimeout(hide,ms);}
+setTimeout(function(){note.classList.add('on');later(first?14000:3200);},first?900:500);
+/* never disappears while someone is reading it with the pointer or tabbing through it */
+note.addEventListener('pointerenter',function(){clearTimeout(t);});
+note.addEventListener('pointerleave',function(){if(!note.contains(document.activeElement))later(4000);});
+note.addEventListener('focusin',function(){clearTimeout(t);});
+note.addEventListener('focusout',function(e){if(!note.contains(e.relatedTarget))later(4000);});
 var btn=note.querySelector('button');if(btn)btn.addEventListener('click',hide);
 
 /* Esc dismisses the note. It never navigates: leaving a world is always a deliberate click on Home. */
