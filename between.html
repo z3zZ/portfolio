@@ -39,7 +39,7 @@
   --ink:#0a0d11;
   --ivory:#eee6d6;
   --ivory-dim:rgba(238,230,214,.74);
-  --ivory-faint:rgba(238,230,214,.46);
+  --ivory-faint:rgba(238,230,214,.68);
   --parchment:#e7ddc8;
   --paper-ink:#1c1a16;
   --jade:#8fae9f;
@@ -98,7 +98,7 @@ h2.sec{font-family:var(--f-display);font-weight:500;font-size:clamp(34px,4.6vw,6
 .ink::before{content:"";position:absolute;inset:-18% -14%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(5,8,11,.66),rgba(5,8,11,.32) 55%,rgba(5,8,11,0))}
 
 /* ---------- I. arrival ---------- */
-#arrival{min-height:100svh;display:flex;align-items:flex-end;padding-block:120px max(11vh,76px)}
+#arrival{min-height:100svh;display:flex;align-items:flex-end;padding-block:120px max(11vh,112px)}
 .hero{max-width:900px}
 .hero h1{font-family:var(--f-display);font-weight:500;font-size:clamp(46px,9vw,136px);line-height:.94;letter-spacing:.05em;text-transform:uppercase;margin:0;text-wrap:balance;text-shadow:0 2px 40px rgba(0,0,0,.35);animation:arrive 2.4s cubic-bezier(.2,.7,.1,1) both}
 .hero h1 span{display:block}
@@ -110,13 +110,13 @@ h2.sec{font-family:var(--f-display);font-weight:500;font-size:clamp(34px,4.6vw,6
 .cue .line{width:1px;height:42px;background:rgba(201,163,91,.35);position:relative;overflow:hidden}
 .cue .line::after{content:"";position:absolute;left:0;top:-45%;width:1px;height:45%;background:var(--gold);animation:drip 2.8s ease-in-out infinite}
 @keyframes drip{to{top:110%}}
-.whisper{font-family:var(--f-display);font-size:14px;color:var(--ivory-faint);margin:0}
+.whisper{font-family:var(--f-display);font-size:14px;color:var(--ivory);margin:0}
 
 /* ---------- II. path ---------- */
 #path{min-height:130vh;display:flex;align-items:center;padding-block:22vh}
 .quote{font-family:var(--f-display);font-weight:400;font-size:clamp(34px,5.4vw,76px);line-height:1.08;margin:0;max-width:13ch;text-wrap:balance}
 .quote em{font-style:normal;color:var(--gold)}
-.path-copy{font-size:17px;color:var(--ivory-dim);max-width:40ch;margin:28px 0 0}
+.path-copy{font-size:17px;color:rgba(238,230,214,.86);max-width:40ch;margin:28px 0 0}
 
 /* ---------- III. work ---------- */
 #work{padding-block:18vh 20vh;scroll-margin-top:0}
@@ -133,13 +133,13 @@ h2.sec{font-family:var(--f-display);font-weight:500;font-size:clamp(34px,4.6vw,6
 .inner{display:flex;flex-direction:column;align-items:center;gap:16px;height:clamp(290px,42vh,400px);padding:18px 6px 14px;background:var(--parchment);background-image:linear-gradient(90deg,rgba(60,40,20,.07),transparent 14%,transparent 86%,rgba(60,40,20,.09)),repeating-linear-gradient(0deg,rgba(110,80,40,.035) 0 1px,transparent 1px 4px);color:var(--paper-ink)}
 .vt{flex:1;min-height:0;writing-mode:vertical-rl;font-family:var(--f-display);font-weight:500;font-size:clamp(22px,2vw,27px);letter-spacing:.14em;line-height:1}
 .seal{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--crimson);color:var(--crimson);font-family:var(--f-display);font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1}
-.meta{font-size:10px;line-height:1.35;letter-spacing:.14em;text-transform:uppercase;color:rgba(28,26,22,.62);text-align:center}
+.meta{font-size:10px;line-height:1.35;letter-spacing:.14em;text-transform:uppercase;color:rgba(28,26,22,.8);text-align:center}
 .scroll:hover .mount,.scroll:focus-visible .mount{box-shadow:0 0 0 1px rgba(201,163,91,.7),0 0 70px rgba(232,180,100,.28),0 34px 60px -26px rgba(0,0,0,.85)}
 .scroll:hover,.scroll:focus-visible{animation-play-state:paused}
 .scroll:focus-visible{outline:none}
 .inner.dark{background:#0f100c;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px);color:var(--trenchd)}
 .inner.dark .vt{font-family:var(--f-mono);font-weight:500;letter-spacing:.18em;font-size:clamp(19px,1.7vw,23px)}
-.inner.dark .meta{color:rgba(233,235,221,.55)}
+.inner.dark .meta{color:rgba(233,235,221,.72)}
 .inner.k .seal{border-color:var(--trenchd);color:var(--trenchd);font-family:var(--f-mono)}
 .inner.cf{background:#0b0b0b;color:#ff7a1a;box-shadow:inset 0 0 0 1px rgba(255,122,26,.5)}.inner.cf .seal{border-color:#ff7a1a;color:#ff7a1a;font-family:var(--f-mono)}.inner.cf .meta{color:rgba(255,122,26,.75)}
 .gallery-hint{margin:6px 0 0;text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory-faint)}
@@ -162,7 +162,7 @@ h2.sec{font-family:var(--f-display);font-weight:500;font-size:clamp(34px,4.6vw,6
 .objects svg{width:42px;height:42px;fill:none;stroke:var(--gold);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:filter .5s,stroke .5s}
 .objects li:hover svg{filter:drop-shadow(0 0 9px rgba(232,180,100,.75));stroke:#f0cf8c}
 .objects h3{font-family:var(--f-display);font-weight:500;font-size:20px;line-height:1.3;margin:2px 0 6px}
-.objects h3 small{display:block;font-family:var(--f-body);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory-faint);margin-bottom:4px}
+.objects h3 small{display:block;font-family:var(--f-body);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(238,230,214,.84);margin-bottom:4px}
 .objects p{margin:0;color:var(--ivory-dim);font-size:15.5px}
 @media (max-width:860px){.person{grid-template-columns:1fr}}
 
@@ -172,7 +172,7 @@ h2.sec{font-family:var(--f-display);font-weight:500;font-size:clamp(34px,4.6vw,6
 .final{font-family:var(--f-display);font-weight:500;font-size:clamp(40px,7.2vw,108px);line-height:1;letter-spacing:.03em;text-transform:uppercase;margin:0 auto;max-width:12ch;text-wrap:balance}
 .final-sub{font-size:clamp(18px,1.8vw,22px);color:var(--ivory-dim);margin:26px 0 0}
 .contact{list-style:none;margin:60px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px}
-.contact li{display:flex;align-items:baseline;gap:12px}
+.contact li{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 12px}
 .c-l{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ivory-faint)}
 .c-v{font-family:var(--f-display);font-size:19px;color:var(--ivory);text-decoration:none;border-bottom:1px solid rgba(201,163,91,.45);padding-bottom:2px;user-select:all}
 a.c-v:hover{border-bottom-color:var(--gold)}
@@ -201,6 +201,7 @@ a.c-v:hover{border-bottom-color:var(--gold)}
 .sheet-body{padding:clamp(28px,4.5vw,60px);display:flex;flex-direction:column;min-width:0}
 .sh-eyebrow{margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--sh-dim)}
 .sheet h2{font-family:var(--sh-title);font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.04;margin:14px 0 0;letter-spacing:.005em}
+@media (min-width:761px){.sh-eyebrow{padding-right:72px}}
 .t-trenchd h2{letter-spacing:-.02em}
 .sh-lede{font-size:clamp(17px,1.5vw,19px);line-height:1.55;margin:16px 0 0;max-width:42ch}
 .t-trenchd .sh-lede{font-family:var(--f-mono);font-size:16px;color:var(--sh-acc)}
@@ -283,40 +284,40 @@ a.c-v:hover{border-bottom-color:var(--gold)}
         <p class="lead">Fourteen scrolls hang here. Select one to unroll it.</p>
       </div>
       <ul class="gallery">
-        <li><button class="scroll" style="--i:0" data-p="0" type="button" aria-haspopup="dialog" aria-label="TicketScope, Amazon Prime Video. Open project.">
+        <li><button class="scroll" style="--i:0" data-p="0" type="button" aria-haspopup="dialog" aria-label="rewnd, timelapse videos, live on the App Store. Open project.">
           <svg class="cord" viewBox="0 0 60 28" aria-hidden="true"><path d="M30 2 L4 27 M30 2 L56 27"/><circle cx="30" cy="2.5" r="2"/></svg>
           <span class="rod"></span>
-          <span class="mount"><span class="inner"><span class="seal">TS</span><span class="vt">TicketScope</span><span class="meta">Amazon<br>Prime Video</span></span></span>
+          <span class="mount"><span class="inner dark k"><span class="seal">RW</span><span class="vt">rewnd</span><span class="meta">App Store<br>Live</span></span></span>
           <span class="rod low"></span></button></li>
-        <li><button class="scroll" style="--i:1" data-p="1" type="button" aria-haspopup="dialog" aria-label="Org Checker, Thirtyone:eight. Open project.">
-          <svg class="cord" viewBox="0 0 60 28" aria-hidden="true"><path d="M30 2 L4 27 M30 2 L56 27"/><circle cx="30" cy="2.5" r="2"/></svg>
-          <span class="rod"></span>
-          <span class="mount"><span class="inner"><span class="seal">OC</span><span class="vt">Org Checker</span><span class="meta">Thirtyone:eight<br>Under NDA</span></span></span>
-          <span class="rod low"></span></button></li>
-        <li><button class="scroll" style="--i:2" data-p="2" type="button" aria-haspopup="dialog" aria-label="JA Studios, web studio. Open project.">
-          <svg class="cord" viewBox="0 0 60 28" aria-hidden="true"><path d="M30 2 L4 27 M30 2 L56 27"/><circle cx="30" cy="2.5" r="2"/></svg>
-          <span class="rod"></span>
-          <span class="mount"><span class="inner"><span class="seal">JA</span><span class="vt">JA Studios</span><span class="meta">Co-founder<br>Revamp</span></span></span>
-          <span class="rod low"></span></button></li>
-        <li><button class="scroll" style="--i:3" data-p="3" type="button" aria-haspopup="dialog" aria-label="Roblox Forge, agentic pipeline. Open project.">
-          <svg class="cord" viewBox="0 0 60 28" aria-hidden="true"><path d="M30 2 L4 27 M30 2 L56 27"/><circle cx="30" cy="2.5" r="2"/></svg>
-          <span class="rod"></span>
-          <span class="mount"><span class="inner"><span class="seal">RF</span><span class="vt">Roblox Forge</span><span class="meta">Agentic<br>Running</span></span></span>
-          <span class="rod low"></span></button></li>
-        <li><button class="scroll" style="--i:4" data-p="4" type="button" aria-haspopup="dialog" aria-label="Private agent workflows, confidential. Open project.">
-          <svg class="cord" viewBox="0 0 60 28" aria-hidden="true"><path d="M30 2 L4 27 M30 2 L56 27"/><circle cx="30" cy="2.5" r="2"/></svg>
-          <span class="rod"></span>
-          <span class="mount"><span class="inner dark cf"><span class="seal">✕</span><span class="vt">Classified</span><span class="meta">Private<br>Confidential</span></span></span>
-          <span class="rod low"></span></button></li>
-        <li><button class="scroll" style="--i:5" data-p="5" type="button" aria-haspopup="dialog" aria-label="Trenchd, independent product. Open project.">
+        <li><button class="scroll" style="--i:1" data-p="1" type="button" aria-haspopup="dialog" aria-label="Trenchd, time tracker for Windows, private beta. Open project.">
           <svg class="cord" viewBox="0 0 60 28" aria-hidden="true"><path d="M30 2 L4 27 M30 2 L56 27"/><circle cx="30" cy="2.5" r="2"/></svg>
           <span class="rod"></span>
           <span class="mount"><span class="inner dark k"><span class="seal">T</span><span class="vt">Trenchd</span><span class="meta">Private<br>beta</span></span></span>
           <span class="rod low"></span></button></li>
-        <li><button class="scroll" style="--i:6" data-p="6" type="button" aria-haspopup="dialog" aria-label="rewnd, local timelapses. Open project.">
+        <li><button class="scroll" style="--i:2" data-p="2" type="button" aria-haspopup="dialog" aria-label="TicketScope, Amazon Prime Video. Open project.">
           <svg class="cord" viewBox="0 0 60 28" aria-hidden="true"><path d="M30 2 L4 27 M30 2 L56 27"/><circle cx="30" cy="2.5" r="2"/></svg>
           <span class="rod"></span>
-          <span class="mount"><span class="inner"><span class="seal">RW</span><span class="vt">rewnd</span><span class="meta">Timelapse<br>In development</span></span></span>
+          <span class="mount"><span class="inner"><span class="seal">TS</span><span class="vt">TicketScope</span><span class="meta">Amazon<br>Prime Video</span></span></span>
+          <span class="rod low"></span></button></li>
+        <li><button class="scroll" style="--i:3" data-p="3" type="button" aria-haspopup="dialog" aria-label="Org Checker, Thirtyone:eight. Open project.">
+          <svg class="cord" viewBox="0 0 60 28" aria-hidden="true"><path d="M30 2 L4 27 M30 2 L56 27"/><circle cx="30" cy="2.5" r="2"/></svg>
+          <span class="rod"></span>
+          <span class="mount"><span class="inner"><span class="seal">OC</span><span class="vt">Org Checker</span><span class="meta" style="font-size:9px;letter-spacing:-.02em">Thirtyone:eight<br>Under NDA</span></span></span>
+          <span class="rod low"></span></button></li>
+        <li><button class="scroll" style="--i:4" data-p="4" type="button" aria-haspopup="dialog" aria-label="JA Studios, web studio. Open project.">
+          <svg class="cord" viewBox="0 0 60 28" aria-hidden="true"><path d="M30 2 L4 27 M30 2 L56 27"/><circle cx="30" cy="2.5" r="2"/></svg>
+          <span class="rod"></span>
+          <span class="mount"><span class="inner"><span class="seal">JA</span><span class="vt">JA Studios</span><span class="meta">Co-founder<br>Revamp</span></span></span>
+          <span class="rod low"></span></button></li>
+        <li><button class="scroll" style="--i:5" data-p="5" type="button" aria-haspopup="dialog" aria-label="Roblox Forge, agentic pipeline. Open project.">
+          <svg class="cord" viewBox="0 0 60 28" aria-hidden="true"><path d="M30 2 L4 27 M30 2 L56 27"/><circle cx="30" cy="2.5" r="2"/></svg>
+          <span class="rod"></span>
+          <span class="mount"><span class="inner"><span class="seal">RF</span><span class="vt">Roblox Forge</span><span class="meta">Agentic<br>Running</span></span></span>
+          <span class="rod low"></span></button></li>
+        <li><button class="scroll" style="--i:6" data-p="6" type="button" aria-haspopup="dialog" aria-label="Private agent workflows, confidential. Open project.">
+          <svg class="cord" viewBox="0 0 60 28" aria-hidden="true"><path d="M30 2 L4 27 M30 2 L56 27"/><circle cx="30" cy="2.5" r="2"/></svg>
+          <span class="rod"></span>
+          <span class="mount"><span class="inner dark cf"><span class="seal">✕</span><span class="vt">Classified</span><span class="meta">Private<br>Confidential</span></span></span>
           <span class="rod low"></span></button></li>
         <li><button class="scroll" style="--i:7" data-p="7" type="button" aria-haspopup="dialog" aria-label="Video Transcriber, private local transcription. Open project.">
           <svg class="cord" viewBox="0 0 60 28" aria-hidden="true"><path d="M30 2 L4 27 M30 2 L56 27"/><circle cx="30" cy="2.5" r="2"/></svg>
@@ -364,7 +365,7 @@ a.c-v:hover{border-bottom-color:var(--gold)}
         <p class="eyebrow"><span class="kj" lang="ja" aria-hidden="true">人</span><span class="ln" aria-hidden="true"></span>Person</p>
         <h2 class="sec" id="person-h">The person behind the work</h2>
         <p class="big">I think about code the way other people think about magic. The right words in the right order, spell by spell, until it works and then works beautifully.</p>
-        <p>I'm an 18-year-old software engineer based in the London area. I'm drawn to ambitious engineering problems, developer tools, AI, and products that feel exceptional to use. When I take something on, I own it.</p>
+        <p>I'm a 19-year-old software engineer based in the London area. I'm drawn to ambitious engineering problems, developer tools, AI, and products that feel exceptional to use. When I take something on, I own it.</p>
         <blockquote class="flo"><p>“He is a quick learner who demonstrates an impeccable work ethic. His ability to communicate effectively with a diverse range of individuals in professional settings makes you forget the fact he's only 17.”</p><cite>Flo Busfield, UX/UI Apprentice and my Amazon buddy</cite></blockquote>
       </div>
       <ul class="objects ink">
@@ -374,7 +375,7 @@ a.c-v:hover{border-bottom-color:var(--gold)}
         </li>
         <li>
           <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 3 V8 M15 8 h12"/><ellipse cx="21" cy="21" rx="10" ry="13"/><path d="M11.5 16 h19 M11 21 h20 M11.5 26 h19"/><path d="M16 34 h10 M21 34 v5"/></svg>
-          <div><h3><small>Seventeen</small>Amazon Prime Video</h3><p>At seventeen I was working with Amazon Prime Video on real engineering projects. One of them, TicketScope, was adopted company-wide.</p></div>
+          <div><h3><small>Seventeen</small>Amazon Prime Video</h3><p>At seventeen I was working with Amazon Prime Video on real engineering projects. One of them, TicketScope, was confirmed for company-wide adoption.</p></div>
         </li>
         <li>
           <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M14 4 L21 16 L28 4"/><circle cx="21" cy="26" r="11"/><path d="M21 20 L23 24.5 L27.5 25 L24 28 L25 32.5 L21 30 L17 32.5 L18 28 L14.5 25 L19 24.5 Z"/></svg>
@@ -920,7 +921,7 @@ setStill(still);
 resize();requestAnimationFrame(frame);
 
 /* ---------------- projects ---------------- */
-var PROJECTS=['ticketscope', 'orgchecker', 'ja', 'forge', 'agents', 'trenchd', 'rewnd', 'transcriber', 'primelevels', 'neuronav', 'cognisign', 'stellareye', 'stopwatch', 'inkd'].map(function(id){var p=window.ARC.P[id];return{title:p.name,theme:id==='trenchd'?'trenchd':id==='agents'?'cf':'ink',viz:p.viz,context:p.context,lede:p.lede,what:p.what,part:p.part,stack:p.stack?p.stack.split(' · '):null,status:p.status,note:p.note,links:p.links};});
+var PROJECTS=['rewnd', 'trenchd', 'ticketscope', 'orgchecker', 'ja', 'forge', 'agents', 'transcriber', 'primelevels', 'neuronav', 'cognisign', 'stellareye', 'stopwatch', 'inkd'].map(function(id){var p=window.ARC.P[id];return{title:p.name,theme:id==='trenchd'||id==='rewnd'?'trenchd':id==='agents'?'cf':'ink',viz:p.viz,context:p.context,lede:p.lede,what:p.what,part:p.part,stack:p.stack?p.stack.split(' · '):null,status:p.status,note:p.note,links:p.links};});
 
 function arcPath(cx,cy,r,a0,a1){var x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
   return 'M'+x0.toFixed(1)+' '+y0.toFixed(1)+' A'+r+' '+r+' 0 '+((a1-a0)>Math.PI?1:0)+' 1 '+x1.toFixed(1)+' '+y1.toFixed(1);}
